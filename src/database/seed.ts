@@ -9,7 +9,7 @@ async function seed() {
   
   const monitorModel = app.get<Model<Monitor>>(getModelToken(Monitor.name));
 
-  // Clear existing data (optional)
+  // Clear existing data
   await monitorModel.deleteMany({});
 
   // Insert test monitors

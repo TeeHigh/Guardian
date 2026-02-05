@@ -26,7 +26,7 @@ export class MonitorRepository {
           {
             $or: [
               { claimed: false },
-              { claimedAt: { $lt: claimExpiredBefore } }, // reclaim dead jobs
+              { claimedAt: { $lt: claimExpiredBefore } },
             ],
           },
           {

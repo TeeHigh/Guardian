@@ -43,20 +43,20 @@ export class MonitorService {
       if (hasChanged || isFirstCheck) {
       await this.eventRepo.createEvent(
         monitor._id.toString(),
-        oldStatus || 'UNKNOWN', // Use 'UNKNOWN' if null
+        oldStatus || 'UNKNOWN',
         newStatus,
       );
       
       if (hasChanged) {
-        console.log(`🚨 ${monitor.url}: ${oldStatus} → ${newStatus}`);
+        console.log(`${monitor.url}: ${oldStatus} → ${newStatus}`);
       } else {
-        console.log(`📍 ${monitor.url}: First check → ${newStatus}`);
+        console.log(`${monitor.url}: First check → ${newStatus}`);
       }
     }
 
     } catch (error) {
       console.error(`Error checking ${monitor.url}:`, error.message);
-      // Consider: should we mark as DOWN on error?
+
     } finally {
       await this.monitorRepo.releaseClaim(monitor._id.toString());
     }
